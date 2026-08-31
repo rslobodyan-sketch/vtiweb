@@ -163,12 +163,14 @@ export const videos = [
   {
     id: "gxRWcyXwwiQ",
     title: "Cal Poly — Master's dual-line sample",
+    context: "University commencement",
     description:
       "A live name-reading sample from a Cal Poly master's ceremony using a dual-line format.",
   },
   {
     id: "E8kYVafByio",
     title: "Live announcement reading sample",
+    context: "Ceremony voice",
     description:
       "A shorter live announcement reading sample from VTI's existing work archive.",
   },

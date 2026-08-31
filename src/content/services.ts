@@ -170,8 +170,8 @@ export const services: Service[] = [
       "Coordination with photography, marshals, volunteers, and vendors",
     ],
     image: {
-      src: "/images/ceremony-stage.jpg",
-      alt: "A commencement stage prepared for a formal university ceremony",
+      src: "/images/outdoor-ceremony.jpg",
+      alt: "Graduates gathered for a formal commencement ceremony",
     },
   },
 ];
