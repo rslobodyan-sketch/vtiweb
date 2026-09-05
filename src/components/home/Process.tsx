@@ -5,7 +5,7 @@ import { processSteps } from "@/content/site";
 
 export function Process() {
   return (
-    <Section tone="ivory">
+    <Section id="how-it-works" tone="ivory">
       <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div className="max-w-2xl">
           <p className="eyebrow">The VTI process</p>

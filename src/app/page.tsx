@@ -12,7 +12,7 @@ import { VisualStory } from "@/components/home/VisualStory";
 import { WhyVti } from "@/components/home/WhyVti";
 import { CallSheetSection } from "@/components/home/CallSheetSection";
 import { WorkBehindTheName } from "@/components/home/WorkBehindTheName";
-import { CtaBand } from "@/components/ui/CtaBand";
+import { ContactSection } from "@/components/home/ContactSection";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -40,7 +40,7 @@ export default function HomePage() {
       <Media />
       <Clients />
       <FaqPreview />
-      <CtaBand />
+      <ContactSection />
     </>
   );
 }

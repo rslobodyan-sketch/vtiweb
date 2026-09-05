@@ -43,7 +43,7 @@ export function organizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: site.name,
-    alternateName: ["VTI", site.legalName, "Voice Talent, LLC"],
+    alternateName: ["VTI", site.legalName],
     description: site.description,
     url: site.url,
     telephone: site.phone.display,

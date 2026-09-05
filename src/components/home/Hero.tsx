@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { ctas } from "@/content/site";
+import { ctas, site } from "@/content/site";
 
 export function Hero() {
   return (
@@ -19,15 +19,18 @@ export function Hero() {
 
       <Container width="wide" className="relative flex min-h-[100svh] items-end pb-16 pt-36 sm:pb-24">
         <div className="max-w-4xl">
-          <p className="eyebrow text-orange-soft">Voice Talent International</p>
+          <p className="eyebrow text-orange-soft">{site.brand}</p>
           <h1 className="display-xl mt-6 text-balance">Every Name Matters.</h1>
+          <p className="mt-5 font-display text-2xl tracking-[-0.02em] text-orange-soft sm:text-3xl">
+            {site.culture}
+          </p>
           <p className="mt-7 max-w-2xl text-lg leading-8 text-white/78 sm:text-xl">
             Professional name readers for university commencement. Accuracy,
             presence, and the operational coordination the ceremony requires.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Button href={ctas.primary.href}>{ctas.primary.label}</Button>
-            <Button href={ctas.services.href} variant="on-dark">
+            <Button href="#contact">{ctas.primary.label}</Button>
+            <Button href="#services" variant="on-dark">
               {ctas.services.label}
             </Button>
           </div>

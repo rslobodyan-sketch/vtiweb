@@ -1,7 +1,9 @@
 export const site = {
   name: "Voice Talent International",
+  brand: "VOICE TALENT",
   shortName: "VTI",
   legalName: "Voice Talent International, LLC",
+  culture: "Clearly. Correctly. Confidently.",
   tagline: "Professional name readers and commencement specialists.",
   description:
     "Professional name readers and commencement specialists helping universities deliver accurate, polished, and memorable commencement ceremonies.",
@@ -31,7 +33,8 @@ export const site = {
 
 export const navigation = [
   {
-    href: "/services",
+    href: "/#services",
+    pageHref: "/services",
     label: "Services",
     children: [
       { href: "/services/name-reading", label: "Name Reading" },
@@ -47,23 +50,23 @@ export const navigation = [
       },
     ],
   },
-  { href: "/how-it-works", label: "How It Works" },
-  { href: "/work", label: "Work" },
-  { href: "/universities", label: "Universities" },
-  { href: "/about", label: "About" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/#how-it-works", pageHref: "/how-it-works", label: "How It Works" },
+  { href: "/#work", pageHref: "/work", label: "Work" },
+  { href: "/#universities", pageHref: "/universities", label: "Universities" },
+  { href: "/#about", pageHref: "/about", label: "About" },
+  { href: "/#faq", pageHref: "/faq", label: "FAQ" },
 ] as const;
 
 export const ctas = {
   primary: {
-    href: "/contact",
+    href: "/#contact",
     label: "Request a Commencement Consultation",
     shortLabel: "Request a Consultation",
   },
-  services: { href: "/services", label: "Explore Our Services" },
-  contact: { href: "/contact", label: "Contact VTI" },
-  process: { href: "/how-it-works", label: "See How It Works" },
-  work: { href: "/work", label: "Hear VTI in Action" },
+  services: { href: "/#services", label: "Explore Our Services" },
+  contact: { href: "/#contact", label: "Contact VTI" },
+  process: { href: "/#how-it-works", label: "See How It Works" },
+  work: { href: "/#work", label: "Hear VTI in Action" },
 } as const;
 
 export const proofPoints = [

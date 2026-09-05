@@ -7,12 +7,16 @@ export async function POST(request: Request) {
   const form = await request.formData();
   const firstName = String(form.get("firstName") ?? "").trim();
   const lastName = String(form.get("lastName") ?? "").trim();
+  const role = String(form.get("role") ?? "").trim();
   const organization = String(form.get("organization") ?? "").trim();
   const email = String(form.get("email") ?? "").trim();
   const phone = String(form.get("phone") ?? "").trim();
+  const eventType = String(form.get("eventType") ?? "").trim();
   const eventDate = String(form.get("eventDate") ?? "").trim();
+  const venue = String(form.get("venue") ?? "").trim();
   const graduateCount = String(form.get("graduateCount") ?? "").trim();
   const message = String(form.get("message") ?? "").trim();
+  const source = String(form.get("source") ?? "website").trim();
   const requestedServices = form
     .getAll("services")
     .map((value) => String(value))
@@ -33,12 +37,16 @@ export async function POST(request: Request) {
   }
 
   const inquiry = {
+    source,
     firstName,
     lastName,
+    role,
     organization,
     email,
     phone,
+    eventType,
     eventDate,
+    venue,
     graduateCount,
     services: requestedServices,
     message,
@@ -64,15 +72,20 @@ export async function POST(request: Request) {
         subject: `Commencement inquiry from ${organization}`,
         text: [
           `${firstName} ${lastName}`,
+          role ? `Role: ${role}` : null,
           organization,
           email,
           phone,
+          `Event type: ${eventType || "Not specified"}`,
           `Ceremony date: ${eventDate || "Not provided"}`,
+          venue ? `Venue: ${venue}` : null,
           `Estimated graduates: ${graduateCount || "Not provided"}`,
           `Services: ${requestedServices.join(", ") || "Not specified"}`,
           "",
           message,
-        ].join("\n"),
+        ]
+          .filter((line) => line !== null)
+          .join("\n"),
       }),
     });
 
@@ -82,7 +95,9 @@ export async function POST(request: Request) {
         { status: 502 },
       );
     }
+
+    return NextResponse.json({ ok: true, emailed: true });
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, emailed: false });
 }

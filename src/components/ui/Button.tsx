@@ -17,6 +17,7 @@ type Common = {
   children: React.ReactNode;
   className?: string;
   variant?: Variant;
+  onClick?: () => void;
 };
 
 type ButtonAsLink = Common & {
@@ -44,7 +45,7 @@ export function Button({
 
   if ("href" in props && props.href) {
     return (
-      <Link href={props.href} className={classes}>
+      <Link href={props.href} className={classes} onClick={props.onClick}>
         {children}
       </Link>
     );
@@ -55,6 +56,7 @@ export function Button({
     <button
       type={buttonProps.type ?? "button"}
       disabled={buttonProps.disabled}
+      onClick={buttonProps.onClick}
       className={cn(classes, "disabled:cursor-not-allowed disabled:opacity-60")}
     >
       {children}

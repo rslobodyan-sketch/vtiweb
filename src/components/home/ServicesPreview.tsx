@@ -4,11 +4,10 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { services } from "@/content/services";
-import { ctas } from "@/content/site";
 
 export function ServicesPreview() {
   return (
-    <Section tone="navy" width="wide">
+    <Section id="services" tone="navy" width="wide">
       <Reveal className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
         <div className="max-w-2xl">
           <p className="eyebrow text-orange-soft">Services</p>
@@ -16,7 +15,7 @@ export function ServicesPreview() {
             Built around the ceremony, not a generic voice booking.
           </h2>
         </div>
-        <Button href={ctas.services.href} variant="on-dark">
+        <Button href="/services" variant="on-dark">
           View all services
         </Button>
       </Reveal>

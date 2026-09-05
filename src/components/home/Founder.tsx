@@ -5,7 +5,7 @@ import { Section } from "@/components/ui/Section";
 
 export function Founder() {
   return (
-    <Section tone="paper">
+    <Section id="about" tone="paper">
       <div className="grid items-center gap-12 lg:grid-cols-12">
         <Reveal className="grid grid-cols-2 gap-3 lg:col-span-5">
           <div className="relative aspect-[3/4] overflow-hidden bg-ivory-deep">

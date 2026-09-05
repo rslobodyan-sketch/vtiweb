@@ -18,7 +18,7 @@ export default function UniversitiesPage() {
       <PageHero
         eyebrow="Universities"
         title="Trusted by commencement teams at public and private institutions."
-        lede="VTI works with large public university systems, private institutions, specialized colleges, and smaller departmental ceremonies. The list below is the confirmed partial client list from the current public website."
+        lede="VTI works with large public university systems, private institutions, specialized colleges, and smaller departmental ceremonies. The list below is a confirmed partial client list from VTI’s published materials."
       />
       <Section tone="paper">
         <Reveal>

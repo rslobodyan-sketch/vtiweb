@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 type LogoProps = {
@@ -35,11 +36,11 @@ export function Logo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-display text-[1.35rem] tracking-[-0.03em]",
+            "text-[1.05rem] font-semibold tracking-[0.14em] uppercase",
             light ? "text-paper" : "text-navy",
           )}
         >
-          Voice Talent
+          {site.brand}
         </span>
         <span
           className={cn(

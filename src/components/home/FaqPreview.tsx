@@ -6,7 +6,7 @@ import { faqs } from "@/content/faq";
 
 export function FaqPreview() {
   return (
-    <Section tone="paper">
+    <Section id="faq" tone="paper">
       <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div className="max-w-2xl">
           <p className="eyebrow">Questions commencement teams ask</p>

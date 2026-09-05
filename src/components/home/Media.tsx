@@ -5,16 +5,16 @@ import { videos } from "@/content/site";
 
 export function Media() {
   return (
-    <Section tone="paper">
+    <Section id="work" tone="paper">
       <Reveal className="max-w-2xl">
         <p className="eyebrow">Hear VTI in action</p>
         <h2 className="display-lg mt-5 text-balance text-navy">
           Selected live reading samples from the work archive.
         </h2>
         <p className="mt-5 text-lg leading-8 text-ink/72">
-          These are existing ceremony samples from VTI’s current site. Additional
-          examples from large university systems and smaller departmental
-          celebrations are available on request.
+          These are selected ceremony samples from VTI’s public work archive.
+          Additional examples from large university systems and smaller
+          departmental celebrations are available on request.
         </p>
       </Reveal>
       <div className="mt-12 grid gap-10 lg:grid-cols-2">

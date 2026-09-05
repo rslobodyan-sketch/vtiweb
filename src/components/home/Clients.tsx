@@ -5,7 +5,7 @@ import { featuredUniversities } from "@/content/site";
 
 export function Clients() {
   return (
-    <Section tone="ivory">
+    <Section id="universities" tone="ivory">
       <Reveal className="max-w-3xl">
         <p className="eyebrow">Trusted where the moment matters</p>
         <h2 className="display-lg mt-5 text-balance text-navy">

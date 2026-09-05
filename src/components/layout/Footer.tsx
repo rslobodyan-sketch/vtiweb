@@ -20,7 +20,10 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo tone="light" />
-            <p className="mt-6 max-w-md text-base leading-7 text-white/68">
+            <p className="mt-6 font-display text-xl tracking-[-0.02em] text-orange-soft">
+              {site.culture}
+            </p>
+            <p className="mt-4 max-w-md text-base leading-7 text-white/68">
               Professional name readers and commencement specialists helping
               universities deliver accurate, polished, and memorable graduation
               ceremonies.
