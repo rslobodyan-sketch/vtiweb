@@ -44,9 +44,11 @@ export default function PrivacyPage() {
           information.
         </p>
         <p className="mt-4">
-          When email delivery is configured, a copy of the inquiry may also be
-          sent to VTI. The website does not automatically place inquiries into
-          a client portal or operations system.
+          Consultation inquiries are stored as records so they can be reviewed
+          even if email delivery fails. When email delivery is configured, VTI
+          receives a notification and the visitor receives an acknowledgement.
+          The website does not automatically place inquiries into a client
+          portal or operations system.
         </p>
         <h2 className="display-md mt-12 text-navy">Children</h2>
         <p className="mt-4">

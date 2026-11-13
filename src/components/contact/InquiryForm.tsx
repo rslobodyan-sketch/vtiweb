@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
+import { visitorSafeError } from "@/lib/inquiry-errors";
 
 const fields = [
   { name: "firstName", label: "First name", type: "text", autoComplete: "given-name", required: true },
@@ -22,11 +23,15 @@ const requiredNames = fields.filter((field) => field.required).map((field) => fi
 export function InquiryForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [emailed, setEmailed] = useState(false);
+  const [acknowledged, setAcknowledged] = useState(false);
   const [error, setError] = useState("");
   const [invalid, setInvalid] = useState<string[]>([]);
+  const submittingRef = useRef(false);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setStatus("submitting");
     setError("");
     setInvalid([]);
@@ -43,6 +48,7 @@ export function InquiryForm() {
       setInvalid(failed);
       setStatus("error");
       setError("Please complete the required fields.");
+      submittingRef.current = false;
       return;
     }
 
@@ -51,24 +57,37 @@ export function InquiryForm() {
         method: "POST",
         body: data,
       });
-      const payload = (await response.json()) as {
+      const text = await response.text();
+      let payload: {
         ok?: boolean;
         error?: string;
         emailed?: boolean;
-      };
+        acknowledged?: boolean;
+      } = {};
+      if (text) {
+        try {
+          payload = JSON.parse(text) as typeof payload;
+        } catch {
+          throw new Error("Unable to send your inquiry.");
+        }
+      }
 
       if (!response.ok || !payload.ok) {
-        if (payload.error?.includes("email")) setInvalid(["email"]);
+        const message = visitorSafeError(payload.error);
+        if (message.includes("email")) setInvalid(["email"]);
         else setInvalid(["message"]);
-        throw new Error(payload.error ?? "Unable to send your inquiry.");
+        throw new Error(message);
       }
 
       setEmailed(Boolean(payload.emailed));
+      setAcknowledged(Boolean(payload.acknowledged));
       setStatus("success");
       form.reset();
     } catch (err) {
       setStatus("error");
-      setError(err instanceof Error ? err.message : "Unable to send your inquiry.");
+      setError(visitorSafeError(err instanceof Error ? err.message : undefined));
+    } finally {
+      submittingRef.current = false;
     }
   }
 
@@ -82,9 +101,11 @@ export function InquiryForm() {
             : "Thank you. Your inquiry has been received and is ready for the VTI team to review."}
         </h2>
         <p className="mt-4 text-base leading-7 text-ink/75">
-          {emailed
-            ? "Your commencement inquiry has been received and the team has been notified. If you need to speak with someone immediately, call "
-            : "Your commencement inquiry has been received for the VTI team to review. If you need to speak with someone immediately, call "}
+          {acknowledged
+            ? "Your commencement inquiry has been received and a confirmation has been sent to the address you provided. If you need to speak with someone immediately, call "
+            : emailed
+              ? "Your commencement inquiry has been received and the team has been notified. If you need to speak with someone immediately, call "
+              : "Your commencement inquiry has been received for the VTI team to review. If you need to speak with someone immediately, call "}
           {site.phone.display} or write{" "}
           <a className="text-navy underline" href={`mailto:${site.email}`}>
             {site.email}
